@@ -975,9 +975,31 @@ a.btn--ghost:hover {
   gap: var(--space-8);
 }
 
+.footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.footer__nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
 @media (min-width: 640px) {
   .footer__container {
     grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .footer__grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  .footer__nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
   }
 }
 
@@ -1056,22 +1078,65 @@ a.btn--ghost:hover {
 
 .hero {
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-12);
-  align-items: center;
   padding: var(--space-section-lg) 0;
   overflow: hidden;
 }
 
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-12);
+}
+
 @media (min-width: 1024px) {
-  .hero {
-    grid-template-columns: 1fr 1fr;
+  .hero__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .hero__content {
   max-width: 560px;
+}
+
+.hero__badge {
+  display: inline-flex;
+  margin-bottom: var(--space-4);
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.hero__stat-number {
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.hero__stat-label {
+  display: block;
+  color: var(--color-fg-muted);
+}
+
+.hero__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
 }
 
 .hero__eyebrow {
@@ -1218,6 +1283,41 @@ a.btn--ghost:hover {
   -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
   pointer-events: none;
   z-index: -1;
+}
+
+.features,
+.curriculum,
+.cta {
+  scroll-margin-top: var(--space-8);
+}
+
+.feature-card__description {
+  margin: 0;
+  color: var(--color-fg-muted);
+  line-height: var(--text-body-lh);
+}
+
+.curriculum-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-6);
+}
+
+.curriculum-card__number {
+  display: block;
+  margin-bottom: var(--space-4);
+  color: var(--color-accent);
+}
+
+.curriculum-card__title {
+  margin-bottom: var(--space-3);
+}
+
+.curriculum-card__description {
+  flex: 1;
+  margin-bottom: var(--space-6);
+  color: var(--color-fg-muted);
 }
 
 /* ==========================================================================
@@ -2829,6 +2929,10 @@ a.btn--ghost:hover {
   font-weight: var(--weight-medium);
 }
 
+.timer-page__minutes {
+  font-size: 1em;
+}
+
 .timer-page__instruction {
   text-align: center;
   font-family: var(--font-ui);
@@ -3077,6 +3181,20 @@ a.btn--ghost:hover {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+}
+
+.timer-page__metronome-bpm {
+  color: var(--color-fg-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timer-page__metronome-sounds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .timer-page__metronome-btn {
@@ -3693,6 +3811,10 @@ body.nav-open {
   color: var(--color-accent);
 }
 
+.timer-page__race-status-text {
+  text-align: center;
+}
+
 .timer-page__race-split {
   display: grid;
   grid-template-columns: 1fr;
@@ -3903,6 +4025,10 @@ body.nav-open {
   border: 2px solid var(--color-accent);
   border-radius: var(--radius-full);
   animation: countdown-pop 0.5s var(--ease-spring);
+}
+
+.timer-page__race-countdown-number {
+  line-height: 1;
 }
 
 @keyframes countdown-pop {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { safeGet, safeSet } from '../lib/safe-storage.js';
 
@@ -22,10 +22,68 @@ function useTheme() {
 export default function Layout() {
   const [theme, setTheme] = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileVisible, setMobileVisible] = useState(false);
+  const mobileNavRef = useRef(null);
+  const mobileOpenFrame = useRef(null);
+  const hasOpenedMobileNav = useRef(false);
 
   useEffect(() => {
     document.body.classList.toggle('nav-open', mobileOpen);
   }, [mobileOpen]);
+
+  useEffect(() => {
+    if (mobileOpen || !hasOpenedMobileNav.current) return undefined;
+
+    const panel = mobileNavRef.current?.querySelector('.mobile-nav__panel');
+    if (!panel) {
+      setMobileVisible(false);
+      return undefined;
+    }
+
+    let hidden = false;
+    const hideNav = (event) => {
+      if (event && (event.target !== panel || event.propertyName !== 'transform')) return;
+      if (hidden) return;
+      hidden = true;
+      window.clearTimeout(hideTimeout);
+      panel.removeEventListener('transitionend', hideNav);
+      setMobileVisible(false);
+    };
+    const hideTimeout = window.setTimeout(() => hideNav(), 400);
+    panel.addEventListener('transitionend', hideNav);
+
+    return () => {
+      window.clearTimeout(hideTimeout);
+      panel.removeEventListener('transitionend', hideNav);
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => () => {
+    if (mobileOpenFrame.current !== null) {
+      window.cancelAnimationFrame(mobileOpenFrame.current);
+    }
+  }, []);
+
+  function openMobileNav() {
+    if (mobileOpen || mobileOpenFrame.current !== null) return;
+    setMobileVisible(true);
+    mobileOpenFrame.current = window.requestAnimationFrame(() => {
+      const panel = mobileNavRef.current?.querySelector('.mobile-nav__panel');
+      if (panel) void panel.offsetWidth;
+      hasOpenedMobileNav.current = true;
+      setMobileOpen(true);
+      mobileOpenFrame.current = null;
+    });
+  }
+
+  function closeMobileNav() {
+    if (mobileOpenFrame.current !== null) {
+      window.cancelAnimationFrame(mobileOpenFrame.current);
+      mobileOpenFrame.current = null;
+      setMobileVisible(false);
+    }
+    setMobileOpen(false);
+  }
 
   return (
     <>
@@ -59,7 +117,7 @@ export default function Layout() {
               aria-label="Open menu"
               aria-expanded={mobileOpen}
               aria-controls="mobileNav"
-              onClick={() => setMobileOpen(true)}
+              onClick={openMobileNav}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" width="22" height="22">
                 <path d="M4 6h16M4 12h16M4 18h16"/>
@@ -83,28 +141,33 @@ export default function Layout() {
         </div>
       </header>
 
-      <div className="mobile-nav" id="mobileNav" hidden={!mobileOpen}>
-        <div className="mobile-nav__backdrop" onClick={() => setMobileOpen(false)} />
+      <div
+        className={`mobile-nav${mobileOpen ? ' is-open' : ''}`}
+        id="mobileNav"
+        ref={mobileNavRef}
+        hidden={!mobileVisible}
+      >
+        <div className="mobile-nav__backdrop" onClick={closeMobileNav} />
         <nav className="mobile-nav__panel" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="mobile-nav__head">
-            <Link to="/" className="mobile-nav__brand" onClick={() => setMobileOpen(false)}>
+            <Link to="/" className="mobile-nav__brand" onClick={closeMobileNav}>
               <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" width="24" height="24">
                 <rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" strokeWidth="2"/>
                 <path d="M4 12h24M4 20h24M12 4v24M20 4v24" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
               </svg>
               <span>Cubit</span>
             </Link>
-            <button className="mobile-nav__close" aria-label="Close menu" onClick={() => setMobileOpen(false)}>
+            <button className="mobile-nav__close" aria-label="Close menu" onClick={closeMobileNav}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" width="22" height="22">
                 <path d="M6 6l12 12M18 6L6 18"/>
               </svg>
             </button>
           </div>
           <ul className="mobile-nav__list">
-            <li><Link to="/" className="mobile-nav__link" onClick={() => setMobileOpen(false)}>Home</Link></li>
+            <li><Link to="/" className="mobile-nav__link" onClick={closeMobileNav}>Home</Link></li>
             {NAV_LINKS.map(l => (
               <li key={l.to}>
-                <Link to={l.to} className="mobile-nav__link" onClick={() => setMobileOpen(false)}>{l.label}</Link>
+                <Link to={l.to} className="mobile-nav__link" onClick={closeMobileNav}>{l.label}</Link>
               </li>
             ))}
           </ul>
