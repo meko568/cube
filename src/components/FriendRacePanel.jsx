@@ -22,6 +22,7 @@ export default function FriendRacePanel({ player1Name, setPlayer1Name, player2Na
   const totalSolves = format === 'single' ? 1 : format === 'ao5' ? 5 : 12;
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
+  const countdownRef = useRef(null);
   const p1Ref = useRef(p1); p1Ref.current = p1;
   const p2Ref = useRef(p2); p2Ref.current = p2;
 
@@ -43,16 +44,24 @@ export default function FriendRacePanel({ player1Name, setPlayer1Name, player2Na
     runCountdown();
   }
 
+  function clearCountdown() {
+    if (countdownRef.current !== null) {
+      clearInterval(countdownRef.current);
+      countdownRef.current = null;
+    }
+  }
+
   function runCountdown() {
+    clearCountdown();
     setPhase('countdown');
     setCountdown(3);
     let n = 3;
-    const id = setInterval(() => {
+    countdownRef.current = setInterval(() => {
       n -= 1;
       if (n > 0) {
         setCountdown(n);
       } else {
-        clearInterval(id);
+        clearCountdown();
         beginSolve();
       }
     }, 1000);
@@ -99,6 +108,7 @@ export default function FriendRacePanel({ player1Name, setPlayer1Name, player2Na
   }, [p1.phase, p2.phase]);
 
   function resetRace() {
+    clearCountdown();
     setPhase('idle');
     setCurrentSolve(0);
     setP1(emptyPlayer(player1Name));
@@ -108,6 +118,8 @@ export default function FriendRacePanel({ player1Name, setPlayer1Name, player2Na
   }
 
   useEffect(() => { newRaceScramble(); }, []);
+
+  useEffect(() => () => clearCountdown(), []);
 
   useEffect(() => {
     function onKeyDown(e) {
@@ -221,17 +233,15 @@ export default function FriendRacePanel({ player1Name, setPlayer1Name, player2Na
         </span>
       </div>
 
+      {phase === 'countdown' && (
+        <div className="timer-page__race-countdown" role="status" aria-live="assertive">
+          <span className="timer-page__race-countdown-number">{countdown}</span>
+        </div>
+      )}
+
       {phase !== 'finished' ? (
         <div className="timer-page__race-split">
           {renderPlayer(1, p1, live1, player1Name, setPlayer1Name, <kbd>Q</kbd>)}
-          <div className="timer-page__race-divider">
-            <div className="timer-page__race-vs">VS</div>
-            {phase === 'countdown' && (
-              <div className="timer-page__race-countdown">
-                <span className="timer-page__race-countdown-number">{countdown}</span>
-              </div>
-            )}
-          </div>
           {renderPlayer(2, p2, live2, player2Name, setPlayer2Name, <kbd>P</kbd>)}
         </div>
       ) : (

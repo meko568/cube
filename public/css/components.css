@@ -4116,3 +4116,230 @@ body.nav-open {
     gap: var(--space-2);
   }
 }
+
+/* ==========================================================================
+   TIMER RESPONSIVE LAYOUT OVERRIDES
+   ========================================================================== */
+
+.timer-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.timer-page *,
+.timer-page *::before,
+.timer-page *::after {
+  box-sizing: border-box;
+}
+
+.timer-page__title {
+  margin-bottom: var(--space-4);
+}
+
+.timer-page__controls {
+  width: 100%;
+  min-width: 0;
+  gap: var(--space-3);
+  row-gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.timer-page__controls > * {
+  min-width: 0;
+}
+
+.timer-page__main,
+.timer-page__mode-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.timer-page__main {
+  gap: var(--space-6);
+}
+
+.timer-page__race-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.timer-page__race-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.timer-page__race-status {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.timer-page__race-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  width: 100%;
+  min-width: 0;
+}
+
+.timer-page__race-player {
+  min-width: 0;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.timer-page__race-player-header {
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2);
+}
+
+.timer-page__race-player-name {
+  min-width: 0;
+}
+
+.timer-page__race-scramble {
+  width: 100%;
+  overflow-wrap: anywhere;
+  margin-bottom: var(--space-2);
+}
+
+.timer-page__race-timer {
+  min-width: 0;
+  padding: var(--space-3) 0;
+}
+
+.timer-page__race-instruction {
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-2);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.timer-page__race-stats {
+  margin-top: var(--space-3);
+}
+
+.timer-page__race-stat {
+  min-width: 0;
+}
+
+.timer-page__race-stat-value {
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.timer-page__race-divider {
+  display: none !important;
+}
+
+.timer-page__race-countdown {
+  margin: 0 auto var(--space-5);
+  flex: 0 0 auto;
+}
+
+.timer-page__race-results {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.timer-page__race-result-item {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.timer-page__race-result-name,
+.timer-page__race-result-time {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .timer-page {
+    padding: 1rem;
+  }
+
+  .timer-page__controls {
+    align-items: stretch;
+  }
+
+  .timer-page__controls > * {
+    max-width: 100%;
+  }
+
+  .timer-page__race-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timer-page__race-player-header {
+    justify-content: flex-start;
+  }
+
+  .timer-page__race-player-name {
+    max-width: none;
+    flex: 1 1 140px;
+  }
+
+  .timer-page__race-display {
+    font-size: clamp(3rem, 13vw, 5rem);
+  }
+
+  .timer-page__race-stats {
+    gap: var(--space-2);
+  }
+
+  .timer-page__race-stat {
+    padding: var(--space-2);
+  }
+
+  .timer-page__race-result-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 420px) {
+  .timer-page {
+    padding: 0.75rem;
+  }
+
+  .timer-page__controls {
+    gap: var(--space-2);
+  }
+
+  .timer-page__toggle,
+  .timer-page__btn {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .timer-page__race-controls {
+    width: 100%;
+  }
+
+  .timer-page__race-format,
+  .timer-page__race-controls .timer-page__btn {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .timer-page__race-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .timer-page__race-stat-value {
+    font-size: var(--text-sm);
+  }
+}
