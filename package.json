@@ -1,13 +1,22 @@
 {
-  "name": "rubiks-cube-tutorial",
+  "name": "cubit-react",
+  "private": true,
   "version": "1.0.0",
-  "description": "Rubik's Cube tutorial website",
+  "type": "module",
   "scripts": {
-    "build:css": "sass main.scss:styles/dist/main.css --style=expanded",
-    "watch:css": "sass main.scss:styles/dist/main.css --watch --style=expanded",
-    "dev": "npm run watch:css"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2",
+    "three": "0.152.2",
+    "gsap": "^3.12.5"
   },
   "devDependencies": {
-    "sass": "^1.80.0"
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
   }
 }

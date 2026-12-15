@@ -1,0 +1,473 @@
+
+    <section class="hero section--lg" aria-labelledby="beginner-hero-title">
+      <div class="container">
+        <div class="hero__content">
+          <span class="hero__badge badge badge--easy">Level 02</span>
+          <h1 id="beginner-hero-title" class="hero__title display">Beginner Method</h1>
+          <p class="hero__subtitle section__subtitle body-lg">The classic 6-step layer-by-layer solve. Memorize 7 algorithms and solve any cube in ~2 minutes. Start here if you're new.</p>
+          <nav class="progress-nav" aria-label="Learning progress">
+            <a href="/learn" class="progress-nav__item">
+              <span class="progress-nav__number">01</span>
+              <span class="progress-nav__label">Learn</span>
+            </a>
+            <a href="/beginner" class="progress-nav__item progress-nav__item--current" aria-current="step">
+              <span class="progress-nav__number">02</span>
+              <span class="progress-nav__label">Beginner</span>
+            </a>
+            <a href="/advanced" class="progress-nav__item">
+              <span class="progress-nav__number">03</span>
+              <span class="progress-nav__label">Advanced</span>
+            </a>
+            <a href="/pro" class="progress-nav__item">
+              <span class="progress-nav__number">04</span>
+              <span class="progress-nav__label">Pro</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--lg" aria-labelledby="beginner-cube-title">
+      <div class="container">
+        <header class="section__header">
+          <h2 id="beginner-cube-title" class="section__title">Interactive Cube</h2>
+          <p class="section__subtitle">Turn faces, explore the cube, practice notation. Click face buttons or drag the cube.</p>
+        </header>
+        <div class="cube-scene-wrapper">
+          <div class="cube-scene">
+            <div class="cube-scene__canvas" role="region" aria-label="Interactive 3D Rubik's Cube" tabindex="0">
+              <canvas id="beginner-cube-canvas" class="cube-canvas" data-interactive-cube aria-hidden="true"></canvas>
+              <div class="cube-scene__hint">
+                <kbd class="kbd">Drag</kbd> rotate
+                <kbd class="kbd">Scroll</kbd> zoom
+              </div>
+            </div>
+          </div>
+
+          <div class="cube-controls" role="group" aria-label="Face turn controls">
+            <button type="button" class="cube-btn cube-btn--u" data-move="U" aria-label="U — Up face clockwise">
+              <span class="cube-btn__face">U</span>
+            </button>
+            <button type="button" class="cube-btn cube-btn--u" data-move="U'" aria-label="U' — Up face counter-clockwise">
+              <span class="cube-btn__face">U'</span>
+            </button>
+            <button type="button" class="cube-btn cube-btn--r" data-move="R" aria-label="R — Right face clockwise">
+              <span class="cube-btn__face">R</span>
+            </button>
+            <button type="button" class="cube-btn cube-btn--r" data-move="R'" aria-label="R' — Right face counter-clockwise">
+              <span class="cube-btn__face">R'</span>
+            </button>
+            <button type="button" class="cube-btn cube-btn--f" data-move="F" aria-label="F — Front face clockwise">
+              <span class="cube-btn__face">F</span>
+            </button>
+            <button type="button" class="cube-btn cube-btn--f" data-move="F'" aria-label="F' — Front face counter-clockwise">
+              <span class="cube-btn__face">F'</span>
+            </button>
+            <button type="button" class="cube-btn cube-btn--l" data-move="L" aria-label="L — Left face clockwise">
+              <span class="cube-btn__face">L</span>
+            </button>
+            <button type="button" class="cube-btn cube-btn--l" data-move="L'" aria-label="L' — Left face counter-clockwise">
+              <span class="cube-btn__face">L'</span>
+            </button>
+            <button type="button" class="cube-btn cube-btn--b" data-move="B" aria-label="B — Back face clockwise">
+              <span class="cube-btn__face">B</span>
+            </button>
+            <button type="button" class="cube-btn cube-btn--b" data-move="B'" aria-label="B' — Back face counter-clockwise">
+              <span class="cube-btn__face">B'</span>
+            </button>
+            <button type="button" class="cube-btn cube-btn--d" data-move="D" aria-label="D — Down face clockwise">
+              <span class="cube-btn__face">D</span>
+            </button>
+            <button type="button" class="cube-btn cube-btn--d" data-move="D'" aria-label="D' — Down face counter-clockwise">
+              <span class="cube-btn__face">D'</span>
+            </button>
+          </div>
+
+          <div class="cube-controls" role="group" aria-label="Slice move controls (M / E / S)">
+            <button type="button" class="cube-btn cube-btn--rot" data-move="M" aria-label="M — Middle slice, follows L"><span class="cube-btn__face">M</span></button>
+            <button type="button" class="cube-btn cube-btn--rot" data-move="M'" aria-label="M' — Middle slice, follows L'"><span class="cube-btn__face">M'</span></button>
+            <button type="button" class="cube-btn cube-btn--rot" data-move="E" aria-label="E — Equatorial slice, follows D"><span class="cube-btn__face">E</span></button>
+            <button type="button" class="cube-btn cube-btn--rot" data-move="E'" aria-label="E' — Equatorial slice, follows D'"><span class="cube-btn__face">E'</span></button>
+            <button type="button" class="cube-btn cube-btn--rot" data-move="S" aria-label="S — Standing slice, follows F"><span class="cube-btn__face">S</span></button>
+            <button type="button" class="cube-btn cube-btn--rot" data-move="S'" aria-label="S' — Standing slice, follows F'"><span class="cube-btn__face">S'</span></button>
+          </div>
+
+          <div class="cube-controls cube-controls--rotation" role="group" aria-label="Whole-cube rotation controls (x / y / z)">
+            <button type="button" class="cube-btn cube-btn--rot" data-rotate="x" aria-label="x — rotate entire cube around R/L axis"><span class="cube-btn__face">x</span></button>
+            <button type="button" class="cube-btn cube-btn--rot" data-rotate="y" aria-label="y — rotate entire cube around U/D axis"><span class="cube-btn__face">y</span></button>
+            <button type="button" class="cube-btn cube-btn--rot" data-rotate="z" aria-label="z — rotate entire cube around F/B axis"><span class="cube-btn__face">z</span></button>
+          </div>
+
+          <div class="cube-controls__actions flex gap-2 cube-scene__actions">
+            <button type="button" class="btn btn--outline btn--sm" id="beginnerScrambleBtn" data-action="scramble" aria-label="Scramble cube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+                <path d="M21 3a9 9 0 0 1 0 18M3 21a9 9 0 0 1 0-18M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+              </svg>
+              Scramble
+            </button>
+            <button type="button" class="btn btn--primary btn--sm" id="beginnerResetBtn" data-action="reset" aria-label="Reset cube to solved">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--lg section--alt" aria-labelledby="method-overview-title">
+      <div class="container">
+        <header class="section__header">
+          <h2 id="method-overview-title" class="section__title">The 6 Steps</h2>
+          <p class="section__subtitle">Solve layer by layer — no advanced concepts required.</p>
+        </header>
+        <div class="grid grid--3 stagger">
+          <a href="#step-1" class="step-card card">
+            <span class="step-card__number display">01</span>
+            <h3 class="step-card__title card__title">Daisy</h3>
+            <p class="step-card__description card__description">Place 4 white edge stickers around the yellow center.</p>
+          </a>
+          <a href="#step-2" class="step-card card">
+            <span class="step-card__number display">02</span>
+            <h3 class="step-card__title card__title">White Cross</h3>
+            <p class="step-card__description card__description">Flip daisy down to form the white cross on bottom.</p>
+          </a>
+          <a href="#step-3" class="step-card card">
+            <span class="step-card__number display">03</span>
+            <h3 class="step-card__title card__title">White Corners</h3>
+            <p class="step-card__description card__description">Solve all 4 white corner pieces.</p>
+          </a>
+          <a href="#step-4" class="step-card card">
+            <span class="step-card__number display">04</span>
+            <h3 class="step-card__title card__title">Second Layer</h3>
+            <p class="step-card__description card__description">Insert 4 middle-layer edges.</p>
+          </a>
+          <a href="#step-5" class="step-card card">
+            <span class="step-card__number display">05</span>
+            <h3 class="step-card__title card__title">Yellow Cross</h3>
+            <p class="step-card__description card__description">Form the yellow cross on top (Algorithm 1).</p>
+          </a>
+          <a href="#step-6" class="step-card card">
+            <span class="step-card__number display">06</span>
+            <h3 class="step-card__title card__title">Solve (OLL + PLL)</h3>
+            <p class="step-card__description card__description">Orient + permute yellow corners and edges (Algorithms 2–7).</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="step-1" class="algo-step section--lg" aria-labelledby="step-1-title">
+      <div class="container">
+        <div class="algo-step__grid">
+          <div class="algo-step__content">
+            <span class="algo-step__number caption">Step 01</span>
+            <h2 id="step-1-title" class="algo-step__title">Daisy</h2>
+            <p class="algo-step__description">Goal: 4 white edge stickers surrounding the <strong>yellow center</strong> (top face). This is the setup for the white cross.</p>
+            <ul class="algo-step__list">
+              <li>Hold the yellow center facing up.</li>
+              <li>Find white edge pieces (the ones with white).</li>
+              <li>Move each white edge to sit next to the yellow center.</li>
+              <li>No algorithm needed — just position them with intuition.</li>
+            </ul>
+            <div class="algo-step__hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Look for the yellow center on top, build white petals around it.</span>
+            </div>
+          </div>
+          <div class="algo-step__visual">
+            <div class="algo-step__canvas-wrapper">
+              <canvas data-step-canvas="1" class="algo-step__canvas" aria-label="Daisy step visualization"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="step-2" class="algo-step section--lg section--alt" aria-labelledby="step-2-title">
+      <div class="container">
+        <div class="algo-step__grid">
+          <div class="algo-step__content">
+            <span class="algo-step__number caption">Step 02</span>
+            <h2 id="step-2-title" class="algo-step__title">White Cross</h2>
+            <p class="algo-step__description">Goal: Flip the daisy down to form a white cross on the <strong>bottom face</strong> (D). Align each white edge with its center color.</p>
+            <ul class="algo-step__list">
+              <li>Turn each daisy edge down with F2, R2, L2, or B2.</li>
+              <li>Match the side sticker to the center color.</li>
+              <li>Repeat for all 4 edges until the cross is aligned.</li>
+            </ul>
+            <div class="algo-step__hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Each edge's side color must line up with its matching center.</span>
+            </div>
+          </div>
+          <div class="algo-step__visual">
+            <div class="algo-step__canvas-wrapper">
+              <canvas data-step-canvas="2" class="algo-step__canvas" aria-label="White Cross step visualization"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="step-3" class="algo-step section--lg" aria-labelledby="step-3-title">
+      <div class="container">
+        <div class="algo-step__grid">
+          <div class="algo-step__content">
+            <span class="algo-step__number caption">Step 03</span>
+            <h2 id="step-3-title" class="algo-step__title">White Corners</h2>
+            <p class="algo-step__description">Goal: Solve all 4 white corners. Find each white corner piece, position it above its target slot, then repeat the right-hand algorithm until it drops in.</p>
+            <div class="algo-box card">
+              <div class="algo-box__header">
+                <span class="algo-box__label caption">Right-Hand Algorithm</span>
+              </div>
+              <div class="algo-box__notation" data-algo="R U R' U'">
+                <span class="cube-notation__move">R</span>
+                <span class="cube-notation__move">U</span>
+                <span class="cube-notation__move cube-notation__move--prime">R'</span>
+                <span class="cube-notation__move">U'</span>
+              </div>
+            </div>
+            <ul class="algo-step__list">
+              <li>Find a white corner; bring it above its correct slot on D.</li>
+              <li>If white faces right: do <span class="cube-notation">R U R' U'</span> once or twice.</li>
+              <li>If white faces front: do <span class="cube-notation">U R U' R'</span> once or twice.</li>
+            </ul>
+          </div>
+          <div class="algo-step__visual">
+            <div class="algo-step__canvas-wrapper">
+              <canvas data-step-canvas="3" class="algo-step__canvas" aria-label="White Corners step visualization"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="step-4" class="algo-step section--lg section--alt" aria-labelledby="step-4-title">
+      <div class="container">
+        <div class="algo-step__grid">
+          <div class="algo-step__content">
+            <span class="algo-step__number caption">Step 04</span>
+            <h2 id="step-4-title" class="algo-step__title">Second Layer</h2>
+            <p class="algo-step__description">Goal: Insert 4 middle-layer edges into the second (E) layer. Use one of two "sexy-sledge" algorithms depending on edge direction.</p>
+            <div class="algo-box card">
+              <div class="algo-box__header">
+                <span class="algo-box__label caption">Left Insert (edge goes left)</span>
+              </div>
+              <div class="algo-box__notation" data-algo="U' L' U L U F U' F'">
+                <span class="cube-notation__move">U'</span>
+                <span class="cube-notation__move">L'</span>
+                <span class="cube-notation__move">U</span>
+                <span class="cube-notation__move">L</span>
+                <span class="cube-notation__move">U</span>
+                <span class="cube-notation__move">F</span>
+                <span class="cube-notation__move">U'</span>
+                <span class="cube-notation__move">F'</span>
+              </div>
+            </div>
+            <div class="algo-box card">
+              <div class="algo-box__header">
+                <span class="algo-box__label caption">Right Insert (edge goes right)</span>
+              </div>
+              <div class="algo-box__notation" data-algo="U R U' R' U' F' U F">
+                <span class="cube-notation__move">U</span>
+                <span class="cube-notation__move">R</span>
+                <span class="cube-notation__move">U'</span>
+                <span class="cube-notation__move">R'</span>
+                <span class="cube-notation__move">U'</span>
+                <span class="cube-notation__move">F'</span>
+                <span class="cube-notation__move">U</span>
+                <span class="cube-notation__move">F</span>
+              </div>
+            </div>
+            <ul class="algo-step__list">
+              <li>Find an edge in the top layer with no yellow.</li>
+              <li>Match its side color to the center, note which way it points.</li>
+              <li>Apply the left or right insert algorithm.</li>
+            </ul>
+          </div>
+          <div class="algo-step__visual">
+            <div class="algo-step__canvas-wrapper">
+              <canvas data-step-canvas="4" class="algo-step__canvas" aria-label="Second Layer step visualization"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="step-5" class="algo-step section--lg" aria-labelledby="step-5-title">
+      <div class="container">
+        <div class="algo-step__grid">
+          <div class="algo-step__content">
+            <span class="algo-step__number caption">Step 05</span>
+            <h2 id="step-5-title" class="algo-step__title">Yellow Cross</h2>
+            <p class="algo-step__description">Goal: Form a yellow cross on top (U). Yellow corners don't need to be oriented yet — just the cross shape.</p>
+            <div class="algo-box card">
+              <div class="algo-box__header">
+                <span class="algo-box__label caption">Algorithm 1 — Yellow Cross</span>
+              </div>
+              <div class="algo-box__notation" data-algo="F R U R' U' F'">
+                <span class="cube-notation__move">F</span>
+                <span class="cube-notation__move">R</span>
+                <span class="cube-notation__move">U</span>
+                <span class="cube-notation__move">R'</span>
+                <span class="cube-notation__move">U'</span>
+                <span class="cube-notation__move">F'</span>
+              </div>
+            </div>
+            <ul class="algo-step__list">
+              <li>Dot (0 yellow edges): do Algorithm 1 once → L-shape.</li>
+              <li>L-shape: orient toward top-left, do Algorithm 1 → Line.</li>
+              <li>Line (horizontal): do Algorithm 1 → Cross.</li>
+            </ul>
+          </div>
+          <div class="algo-step__visual">
+            <div class="algo-step__canvas-wrapper">
+              <canvas data-step-canvas="5" class="algo-step__canvas" aria-label="Yellow Cross step visualization"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="step-6" class="algo-step section--lg section--alt" aria-labelledby="step-6-title">
+      <div class="container">
+        <div class="algo-step__grid">
+          <div class="algo-step__content">
+            <span class="algo-step__number caption">Step 06</span>
+            <h2 id="step-6-title" class="algo-step__title">Yellow Face (OLL)</h2>
+            <p class="algo-step__description">Goal: Make the entire top face yellow. Two algorithms — Sune and Anti-Sune — handle every corner case.</p>
+
+            <div class="algo-box card">
+              <div class="algo-box__header"><span class="algo-box__label caption">Algorithm 2 — OLL (Sune)</span></div>
+              <div class="algo-box__notation" data-algo="R U R' U R U2 R'">
+                <span class="cube-notation__move">R</span><span class="cube-notation__move">U</span><span class="cube-notation__move">R'</span><span class="cube-notation__move">U</span><span class="cube-notation__move">R</span><span class="cube-notation__move">U2</span><span class="cube-notation__move">R'</span>
+              </div>
+            </div>
+
+            <div class="algo-box card">
+              <div class="algo-box__header"><span class="algo-box__label caption">Algorithm 3 — OLL (Anti-Sune)</span></div>
+              <div class="algo-box__notation" data-algo="R' U' R U' R' U2 R">
+                <span class="cube-notation__move">R'</span><span class="cube-notation__move">U'</span><span class="cube-notation__move">R</span><span class="cube-notation__move">U'</span><span class="cube-notation__move">R'</span><span class="cube-notation__move">U2</span><span class="cube-notation__move">R</span>
+              </div>
+            </div>
+
+            <ul class="algo-step__list">
+              <li>If yellow not all up: use Sune or Anti-Sune (Algorithms 2–3).</li>
+              <li>Yellow corners don't need to be in the right place yet — only facing up.</li>
+              <li>Rotate the top layer and repeat Sune until the whole top face is yellow.</li>
+            </ul>
+          </div>
+          <div class="algo-step__visual">
+            <div class="algo-step__canvas-wrapper">
+              <canvas data-step-canvas="6" class="algo-step__canvas" aria-label="OLL step visualization"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="step-7" class="algo-step section--lg" aria-labelledby="step-7-title">
+      <div class="container">
+        <div class="algo-step__grid">
+          <div class="algo-step__content">
+            <span class="algo-step__number caption">Step 07</span>
+            <h2 id="step-7-title" class="algo-step__title">Permute Last Layer (PLL)</h2>
+            <p class="algo-step__description">Goal: With the yellow face up, move each last-layer piece to its correct spot. Three algorithms finish the cube.</p>
+
+            <div class="algo-box card">
+              <div class="algo-box__header"><span class="algo-box__label caption">Algorithm 4 — PLL (Ua Perm)</span></div>
+              <div class="algo-box__notation" data-algo="R U' R U R U R U' R' U' R2">
+                <span class="cube-notation__move">R</span><span class="cube-notation__move">U'</span><span class="cube-notation__move">R</span><span class="cube-notation__move">U</span><span class="cube-notation__move">R</span><span class="cube-notation__move">U</span><span class="cube-notation__move">R</span><span class="cube-notation__move">U'</span><span class="cube-notation__move">R'</span><span class="cube-notation__move">U'</span><span class="cube-notation__move">R2</span>
+              </div>
+            </div>
+
+            <div class="algo-box card">
+              <div class="algo-box__header"><span class="algo-box__label caption">Algorithm 5 — PLL (Ub Perm)</span></div>
+              <div class="algo-box__notation" data-algo="R2 U R U R' U' R' U' R' U R'">
+                <span class="cube-notation__move">R2</span><span class="cube-notation__move">U</span><span class="cube-notation__move">R</span><span class="cube-notation__move">U</span><span class="cube-notation__move">R'</span><span class="cube-notation__move">U'</span><span class="cube-notation__move">R'</span><span class="cube-notation__move">U'</span><span class="cube-notation__move">R'</span><span class="cube-notation__move">U</span><span class="cube-notation__move">R'</span>
+              </div>
+            </div>
+
+            <div class="algo-box card">
+              <div class="algo-box__header"><span class="algo-box__label caption">Algorithm 6 — Corner Cycle (Clockwise)</span></div>
+              <div class="algo-box__notation" data-algo="R' F R' B2 R F' R' B2 R2">
+                <span class="cube-notation__move cube-notation__move--prime">R'</span><span class="cube-notation__move">F</span><span class="cube-notation__move cube-notation__move--prime">R'</span><span class="cube-notation__move">B2</span><span class="cube-notation__move">R</span><span class="cube-notation__move cube-notation__move--prime">F'</span><span class="cube-notation__move cube-notation__move--prime">R'</span><span class="cube-notation__move">B2</span><span class="cube-notation__move">R2</span>
+              </div>
+            </div>
+
+            <div class="algo-box card">
+              <div class="algo-box__header"><span class="algo-box__label caption">Algorithm 7 — Corner Cycle (Counter-Clockwise)</span></div>
+              <div class="algo-box__notation" data-algo="R2 B2 R F R' B2 R F' R">
+                <span class="cube-notation__move">R2</span><span class="cube-notation__move">B2</span><span class="cube-notation__move">R</span><span class="cube-notation__move">F</span><span class="cube-notation__move cube-notation__move--prime">R'</span><span class="cube-notation__move">B2</span><span class="cube-notation__move">R</span><span class="cube-notation__move cube-notation__move--prime">F'</span><span class="cube-notation__move">R</span>
+              </div>
+            </div>
+
+            <ul class="algo-step__list">
+              <li>Corners come first: turn the top layer until one corner sits in its correct place (its side colors match).</li>
+              <li>Hold that corner at the front-left and apply Algorithm 6 (or 7 for the opposite direction) until every corner is solved.</li>
+              <li>Then solve the edges: hold any solved edge at the back and use Algorithm 4 or 5 (Ua/Ub perm) until they match.</li>
+            </ul>
+            <div class="algo-step__hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Solved! If two pieces are swapped, apply the matching algorithm once more.</span>
+            </div>
+          </div>
+          <div class="algo-step__visual">
+            <div class="algo-step__canvas-wrapper">
+              <canvas data-step-canvas="7" class="algo-step__canvas" aria-label="PLL step visualization"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section--lg" aria-labelledby="beginner-faq-title">
+      <div class="container">
+        <header class="section__header">
+          <h2 id="beginner-faq-title" class="section__title">Beginner Method FAQ</h2>
+          <p class="section__subtitle">Direct answers to the questions new cubers ask most.</p>
+        </header>
+        <div class="grid grid--2 stagger">
+          <article class="card">
+            <h3 class="card__title">How long does it take a beginner to solve a Rubik's Cube?</h3>
+            <p class="card__description">Most beginners finish their first successful solve in 10–30 minutes using this method, and drop under 2 minutes after a few hours of practice. For comparison, the official world record is 2.76 seconds, set by Teodor Zajder on February 8, 2026.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">What is the easiest way to solve a Rubik's Cube?</h3>
+            <p class="card__description">The easiest way is the beginner layer-by-layer method on this page: it breaks the solve into 6 steps and uses only about 5 short algorithms. Advanced methods like CFOP cut your time roughly in half but require memorizing 78 algorithms.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">How many algorithms do you need to memorize to solve the cube?</h3>
+            <p class="card__description">You need about 5 algorithms for the beginner method, most of them under 8 moves long. Full CFOP requires 78 algorithms: 42 F2L cases, 57 OLL cases, and 21 PLL cases.</p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">What do the letters mean in Rubik's Cube algorithms?</h3>
+            <p class="card__description">Each letter names a face you turn clockwise: U (up), D (down), L (left), R (right), F (front), B (back). An apostrophe (like R') means turn that face counterclockwise instead.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta section--lg section--alt" aria-labelledby="beginner-cta-title">
+      <div class="container">
+        <div class="cta-card card">
+          <div class="cta-card__content">
+            <h2 id="beginner-cta-title" class="cta-card__title">Solved your first cube?</h2>
+            <p class="cta-card__description">You've got the fundamentals. Take the next step: Advanced CFOP cuts your solve time in half with smarter algorithms.</p>
+            <a href="/advanced" class="btn btn--primary btn--lg">Explore Advanced CFOP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  
