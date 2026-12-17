@@ -42,3 +42,15 @@ Desktop.ini
 
 # Local workspace settings
 *.code-workspace
+
+# Local AI/editor settings (may contain machine-specific paths or tokens)
+.claude/settings.local.json
+
+# Local environment overrides
+.env.local
+.env.*.local
+
+# Package manager / tool caches
+.npm/
+.parcel-cache/
+.turbo/
