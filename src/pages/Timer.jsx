@@ -78,8 +78,8 @@ export default function Timer() {
 
   return (
     <div className="timer-page" data-focus={focusMode ? 'on' : 'off'}>
-      <h1 className="timer-page__title">Timer</h1>
-      <div className="timer-page__controls">
+      {mode !== 'friend-race' && <h1 className="timer-page__title">Timer</h1>}
+      {mode !== 'friend-race' && <div className="timer-page__controls">
         <label className="timer-page__toggle">
           <input type="checkbox" checked={inspectionEnabled} onChange={(e) => setInspectionEnabled(e.target.checked)} />
           <span>15s Inspection</span>
@@ -124,9 +124,9 @@ export default function Timer() {
             ))}
           </div>
         </div>
-      </div>
+      </div>}
 
-      <div className="timer-page__main" id="timerMain">
+      <div className={'timer-page__main' + (mode === 'friend-race' ? ' timer-page__main--race' : '')} id="timerMain">
         {mode === 'classic' && (
           <ClassicPanel
             solves={solves}
@@ -154,6 +154,7 @@ export default function Timer() {
             player2Name={player2Name}
             setPlayer2Name={setPlayer2Name}
             metronome={metronome}
+            onBack={() => setMode('classic')}
           />
         )}
       </div>

@@ -8,6 +8,11 @@ export default function Learn() {
 
   useEffect(() => {
     const cleanup = initLearnCube();
+    if (window.location.hash) {
+      requestAnimationFrame(() => {
+        document.querySelector(window.location.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
     return cleanup;
   }, []);
 

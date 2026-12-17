@@ -4,6 +4,7 @@ import { useHoldTimer } from '../lib/useHoldTimer.js';
 import { useLiveElapsed } from '../lib/useLiveElapsed.js';
 import { useMetronomeTicker } from '../lib/useMetronomeTicker.js';
 import Metronome from './Metronome.jsx';
+import CubeCanvas from './CubeCanvas.jsx';
 
 const PUZZLES = ['3x3', '2x2', '4x4', '5x5', '6x6', '7x7', 'pyraminx', 'megaminx', 'skewb', 'sq1', 'clock'];
 
@@ -15,6 +16,7 @@ export default function ClassicPanel({
   const [startTime, setStartTime] = useState(0);
   const [inspectionStart, setInspectionStart] = useState(0);
   const [elapsedTime, setElapsedTime] = useState(0);
+  const scrambleCubeRef = useRef(null);
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
 
@@ -26,6 +28,13 @@ export default function ClassicPanel({
 
   function newScramble(forPuzzle = puzzle) {
     setScramble(generateScramble(forPuzzle));
+  }
+
+  function applyScrambleToCube(engine, value = scramble) {
+    if (!engine || !value) return;
+    engine.stop();
+    engine.reset();
+    value.split(/\s+/).filter(Boolean).forEach((move) => engine.rotateFace(move));
   }
 
   function startSolve() {
@@ -95,6 +104,12 @@ export default function ClassicPanel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, inspectionEnabled, scramble, puzzle, startTime, inspectionStart]);
 
+
+  useEffect(() => {
+    if (puzzle === '3x3' && scrambleCubeRef.current) applyScrambleToCube(scrambleCubeRef.current, scramble);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scramble, puzzle]);
+
   const stats = calculateStats(solves);
 
   let displayText = '0.00';
@@ -125,9 +140,19 @@ export default function ClassicPanel({
   return (
     <div className="timer-page__mode-panel" data-mode="classic">
       <div className="timer-page__timer-area">
-        <div className="timer-page__scramble" role="region" aria-label="Scramble">
-          <span className="timer-page__scramble-label">Scramble · {puzzle}</span>
-          <span>{scramble}</span>
+        <div className="timer-page__scramble-block">
+          <div className="timer-page__scramble" role="region" aria-label="Scramble">
+            <span className="timer-page__scramble-label">Scramble · {puzzle}</span>
+            <span>{scramble}</span>
+          </div>
+          {puzzle === '3x3' ? (
+            <div className="timer-page__scramble-preview">
+              <CubeCanvas className="timer-page__scramble-cube" ariaLabel="3D cube showing the current scramble" options={{ cubieSize: 0.95, gap: 0.05, rotationDuration: 0.12, ambient: false }} onReady={(engine) => { scrambleCubeRef.current = engine; applyScrambleToCube(engine); }} />
+              <span>Scramble position · drag to inspect all faces</span>
+            </div>
+          ) : (
+            <p className="timer-page__scramble-preview-note">3D scramble preview is currently available for 3×3.</p>
+          )}
         </div>
 
         <div className="timer-page__timer" role="timer" aria-live="polite" aria-label="Timer">

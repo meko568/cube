@@ -17,6 +17,7 @@ export default function Home() {
               <div className="hero__cta flex gap-4">
                 <Link to="/learn" className="btn btn--primary btn--lg">Start Learning</Link>
                 <Link to="/beginner" className="btn btn--outline btn--lg">Beginner Method</Link>
+                <Link to="/learn#interactive-cube-title" className="btn btn--outline btn--lg">Try Interactive Cube</Link>
               </div>
               <div className="hero__stats flex gap-8 mt-8">
                 <div className="hero__stat">

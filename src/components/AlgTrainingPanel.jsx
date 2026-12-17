@@ -3,6 +3,7 @@ import { ALGORITHM_SETS, formatTime } from '../lib/timer-core.js';
 import { useHoldTimer } from '../lib/useHoldTimer.js';
 import { useLiveElapsed } from '../lib/useLiveElapsed.js';
 import { useMetronomeTicker } from '../lib/useMetronomeTicker.js';
+import CubeAlgorithmPreview from './CubeAlgorithmPreview.jsx';
 
 const SETS = Object.keys(ALGORITHM_SETS);
 
@@ -117,6 +118,7 @@ export default function AlgTrainingPanel({ learned, setLearned, algStats, setAlg
                 <h3 className="timer-page__alg-name">{alg.name}</h3>
                 <code className="timer-page__alg-algorithm">{alg.alg}</code>
               </div>
+              <CubeAlgorithmPreview algorithm={alg.alg} title={`${alg.name} interactive cube`} />
               <div className="timer-page__alg-stats">
                 <div className="timer-page__alg-stat">
                   <span className="timer-page__alg-stat-label">Best</span>

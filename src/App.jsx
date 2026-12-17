@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Learn from './pages/Learn.jsx';
@@ -20,6 +20,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/learn" element={<Learn />} />
           <Route path="/beginner" element={<Beginner />} />
+          {/* Common misspelling — send it to the real route instead of a blank page. */}
+          <Route path="/begginer" element={<Navigate to="/beginner" replace />} />
           <Route path="/advanced" element={<Advanced />} />
           <Route path="/pro" element={<Pro />} />
           <Route path="/timer" element={<Timer />} />
